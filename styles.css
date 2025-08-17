@@ -1,0 +1,688 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    cursor: none;
+    transition: all 0.3s ease;
+}
+
+body.show-cursor {
+    cursor: default;
+}
+
+/* ORIENTAÇÕES */
+body.portrait .pdf-container,
+body.portrait .image-container {
+    max-width: 100vw;
+    height: calc(100vh - 160px);
+}
+
+body.landscape .pdf-container,
+body.landscape .image-container {
+    max-width: 100vw;
+    height: calc(100vh - 160px);
+}
+
+/* ÁREA DO PDF */
+.pdf-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding-top: 80px;
+}
+
+.pdf-container {
+    position: relative;
+    width: 90%;
+    height: calc(100vh - 160px);
+    max-width: 1200px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+/* ÁREA DA IMAGEM - EXATAMENTE COMO IMAGEM 1 */
+.image-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding-top: 60px;
+    /* Espaço para o dropdown */
+}
+
+.image-container {
+    object-fit: contain;
+    transition: all 0.6s ease;
+    transform: scale(0.98);
+    background: transparent;
+}
+
+.image-container img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    border-radius: 8px;
+    opacity: 1;
+}
+
+/* CONTROLES OVERLAY - AUTO-HIDE PARA DESKTOP */
+.controls-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.controls-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.controls-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* DROPDOWN BAR - TRANSPARENTE IGUAL IMAGEM 1 */
+.top-dropdown-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: none;
+
+    /* AUTO-HIDE NO DESKTOP */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+.top-dropdown-bar.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.controls-overlay.show .top-dropdown-bar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* BOTÕES DE AÇÃO */
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 100001;
+}
+
+.top-action-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.top-action-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.top-action-btn.install-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.top-action-btn.menu-btn {
+    background: linear-gradient(135deg, rgb(102, 126, 234) 0%, rgb(118, 75, 162) 100%);
+
+}
+
+.top-action-btn.menu-btn:hover {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.top-action-btn.logout-btn {
+    background: rgba(217, 215, 226, 0.5);
+}
+
+.top-action-btn.logout-btn:hover {
+    background: rgba(255, 0, 0, 0.9);
+}
+
+/* DROPDOWN CENTRAL - SEM BLUR */
+.top-dropdown-wrapper {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+    position: relative;
+    z-index: 100002;
+}
+
+.top-dropdown-toggle {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    backdrop-filter: none;
+    width: 100%;
+}
+
+.top-dropdown-toggle:hover {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.top-dropdown-toggle span {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.top-arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    margin-left: 10px;
+}
+
+.top-arrow.rotated {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN MENU - SEM BLUR */
+.top-dropdown-menu {
+    position: fixed;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw;
+    max-width: 400px;
+    background: rgba(0, 0, 0, 0.95);
+    border-radius: 0 0 15px 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-10px);
+    transition: all 0.3s ease;
+    backdrop-filter: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: none;
+    z-index: 100003;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.top-dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.top-dropdown-item {
+    padding: 15px 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    position: relative;
+    z-index: 100004;
+}
+
+.top-dropdown-item:last-child {
+    border-bottom: none;
+    border-radius: 0 0 15px 15px;
+}
+
+.top-dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    padding-left: 25px;
+}
+
+/* CONTROLES DESKTOP - REMOVIDOS */
+.desktop-controls {
+    display: none;
+}
+
+/* CONTROLES MOBILE - REMOVIDOS */
+.mobile-controls {
+    display: none;
+}
+
+/* BOTÕES DE ORIENTAÇÃO */
+.orientation-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.orientation-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.orientation-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.orientation-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* LOADING */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(102, 126, 234, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-overlay div:last-child {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* MENSAGEM DE ERRO */
+.error-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 100005;
+    max-width: 90%;
+    text-align: center;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* CONTROLES DO PDF */
+.pdf-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 25px;
+    padding: 10px 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.pdf-controls button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.pdf-controls button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVO MOBILE */
+@media (max-width: 768px) {
+    .top-dropdown-bar {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+        height: 50px;
+        padding: 0 15px;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: none !important;
+    }
+
+    .controls-overlay {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    body {
+        cursor: default !important;
+        padding-top: 30px;
+    }
+
+    .pdf-area,
+    .image-area {
+        padding-top: 30px;
+    }
+
+    .pdf-container,
+    .image-container {
+        width: 100vw;
+    }
+
+    .image-container img {
+        width: 100vw;
+        object-fit: contain;
+        border-radius: 8px;
+        opacity: 1;
+    }
+
+    .top-action-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .top-dropdown-wrapper {
+        margin: 0 15px;
+    }
+
+    .top-dropdown-toggle {
+        padding: 10px 15px;
+        font-size: 16px;
+        background: rgba(0, 0, 0, 0.9) !important;
+        backdrop-filter: none !important;
+    }
+
+    .top-dropdown-menu {
+        top: 60px;
+        width: 65vw;
+        max-width: 65vw;
+        background: rgba(0, 0, 0, 0.95) !important;
+        backdrop-filter: none !important;
+    }
+
+    .orientation-controls {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .top-dropdown-bar {
+        height: 50px;
+    }
+
+    .top-dropdown-menu {
+        top: 65px;
+        max-width: 300px;
+    }
+
+    .pdf-area,
+    .image-area {
+        padding-top: 30px;
+    }
+
+    .pdf-container,
+    .image-container {
+        width: 100vw;
+    }
+
+    .image-container img {
+        width: 100vw;
+        object-fit: contain;
+        border-radius: 8px;
+        opacity: 1;
+    }
+}
+
+@media (min-width: 1025px) {
+
+    .pdf-area,
+    .image-area {
+        padding-top: 30px;
+    }
+
+    .pdf-container,
+    .image-container {
+        width: 100vw;
+    }
+
+    .image-container img {
+        width: 100vw;
+        object-fit: contain;
+        border-radius: 8px;
+        opacity: 1;
+    }
+}
+
+/* SCROLLBAR CUSTOMIZADA */
+.top-dropdown-menu::-webkit-scrollbar {
+    width: 12px;
+}
+
+.top-dropdown-menu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.top-dropdown-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+}
+
+.top-dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* ANIMAÇÕES */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pdf-container,
+.image-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* MELHORIAS VISUAIS */
+.pdf-container iframe,
+.image-container img {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* ESTADOS DE FOCO */
+button:focus,
+.top-dropdown-toggle:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
+}
+
+.top-dropdown-item:focus {
+    background: rgba(255, 255, 255, 0.3);
+    outline: none;
+}
+
+/* TRANSIÇÕES SUAVES */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EVITAR OVERFLOW */
+html,
+body {
+    overflow-x: hidden;
+}
+
+/* FALLBACK PARA NAVEGADORES ANTIGOS */
+@supports not (backdrop-filter: blur(10px)) {
+    .top-dropdown-toggle {
+        background: rgba(0, 0, 0, 0.9);
+    }
+
+    .top-dropdown-menu {
+        background: rgba(0, 0, 0, 0.95);
+    }
+
+    .top-dropdown-bar {
+        background: transparent;
+    }
+}
+
+/* AJUSTE ESPECÍFICO PARA MOBILE E TABLET - IGUAL À IMAGEM 1 */
+@media (max-width: 1024px) {
+
+    .pdf-container,
+    .image-container {
+        width: 100vw !important;
+        border-radius: 8px !important;
+        /* Bordas arredondadas */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+        /* Sombra suave */
+    }
+
+    .pdf-container iframe,
+    .image-container img {
+        border-radius: 7px !important;
+        border: none !important;
+        opacity: 1;
+    }
+}
+
+/* AJUSTE ESPECÍFICO PARA SMARTPHONES */
+@media (max-width: 768px) {
+    .image-container {
+        width: 100vw !important;
+
+        max-width: 100vw !important;
+        height: 100vh;
+        max-height: 100vh;
+
+        margin: 5px auto !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+    }
+
+
+
+    .pdf-container iframe,
+    .image-container img {
+        border-radius: 5px !important;
+    }
+}

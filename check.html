@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Verificação da Estrutura</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .warning {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 Verificação do Sistema Unificado</h1>
+
+    <h2>Estrutura de Arquivos:</h2>
+    <ul>
+        <li class="ok">✅ <a href="login.html">login.html</a> - Página inicial</li>
+        <li class="ok">✅ <a href="menu.html">menu.html</a> - Menu de seleção</li>
+        <li class="ok">✅ <a href="gallery.html">gallery.html</a> - Galeria</li>
+        <li class="ok">✅ <a href="pdf-viewer.html">pdf-viewer.html</a> - PDFs</li>
+        <li class="warning">⚠️ <a href="index.html">index.html</a> - DEVE SER REMOVIDO!</li>
+        <li class="warning">⚠️ <a href="script.js">script.js</a> - DEVE SER REMOVIDO!</li>
+    </ul>
+
+    <h2>🚀 Iniciar Sistema:</h2>
+    <button onclick="window.location.href='login.html'"
+        style="padding: 15px 30px; font-size: 18px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer;">
+        Acessar Sistema Unificado
+    </button>
+
+    <h2>🔑 Credenciais de Teste:</h2>
+    <p><strong>Usuário Básico:</strong> PPD / senha123</p>
+    <p><strong>Administrador:</strong> ADMIN / admin456</p>
+</body>
+
+</html>

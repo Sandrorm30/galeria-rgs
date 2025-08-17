@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal - Sistema Unificado</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="theme-color" content="#667eea">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sistema Unificado">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="menu-styles.css">
+</head>
+
+<body>
+    <div class="menu-container">
+        <div class="menu-header">
+            <h1>🎯 Sistema Unificado</h1>
+            <div class="user-info">
+                <span id="user-name">Carregando...</span>
+                <button id="logout-btn" class="logout-btn" title="Sair">🚪</button>
+            </div>
+        </div>
+
+        <div class="menu-content">
+            <div class="menu-options" id="menu-options">
+                <!-- Opções carregadas dinamicamente baseado nas permissões -->
+            </div>
+
+            <div class="menu-footer">
+                <p>Selecione uma opção acima para continuar</p>
+            </div>
+        </div>
+
+        <div class="background-pattern"></div>
+    </div>
+
+    <script src="menu-script.js"></script>
+    <script src="pwa.js"></script>
+</body>
+
+</html>

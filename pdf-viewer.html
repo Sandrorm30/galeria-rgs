@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de PDFs</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="theme-color" content="#667eea">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PDF Viewer">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- BARRA SUPERIOR FIXA COM DROPDOWN E BOTÕES -->
+    <div class="top-dropdown-bar" id="top-dropdown-bar">
+        <!-- BOTÕES DE AÇÃO ESQUERDA -->
+        <div class="top-actions">
+            <button id="top-menu-btn" class="top-action-btn menu-btn" title="Menu Principal">🏠</button>
+            <button id="top-install-btn" class="top-action-btn install-btn" title="Instalar App">📱</button>
+        </div>
+
+        <!-- DROPDOWN CENTRAL -->
+        <div class="top-dropdown-wrapper">
+            <div class="top-dropdown-toggle" onclick="toggleTopDropdown()">
+                <span id="top-selected-text">Selecione um PDF</span>
+                <span class="top-arrow">▼</span>
+            </div>
+            <div class="top-dropdown-menu" id="top-dropdown-menu">
+                <!-- Opções carregadas dinamicamente -->
+            </div>
+        </div>
+
+        <!-- CONTROLES DIREITA -->
+        <div class="top-actions">
+            <div class="orientation-controls">
+                <button id="btn-portrait" onclick="changeOrientation('portrait')"
+                    class="orientation-btn active">📱</button>
+                <button id="btn-landscape" onclick="changeOrientation('landscape')" class="orientation-btn">🖥️</button>
+            </div>
+            <button id="top-logout-btn" class="top-action-btn logout-btn" title="Sair">🚪</button>
+        </div>
+    </div>
+
+    <!-- ÁREA DO PDF -->
+    <div class="pdf-area" id="pdf-area">
+        <div id="pdf-container" class="pdf-container" style="display: none;"></div>
+
+        <div class="loading-overlay" id="loading">
+            <div class="spinner"></div>
+            <div>Carregando PDF...</div>
+        </div>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <script src="pdf-script.js"></script>
+    <script src="pwa.js"></script>
+</body>
+
+</html>
