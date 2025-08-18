@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Unificado - Galeria e PDFs</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script>
+        // Verificar se já está logado
+        window.addEventListener('load', () => {
+            const session = localStorage.getItem('unified_system_session');
+
+            if (session) {
+                // Já está logado, vai direto para o menu
+                window.location.replace('menu.html');
+            } else {
+                // Não está logado, vai para o login
+                setTimeout(() => {
+                    window.location.replace('login.html');
+                }, 1000);
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <h2>🎯 Sistema Unificado</h2>
+        <p>Carregando sistema...</p>
+    </div>
+</body>
+
+</html>
